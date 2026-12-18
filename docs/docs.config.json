@@ -20,6 +20,13 @@
       "page": "implementation.html",
       "eyebrow": "CONTRIBUTOR GUIDE",
       "summary": "Follow a selection from the page into storage and back."
+    },
+    {
+      "title": "Publish to Microsoft Edge Add-ons",
+      "source": "docs/edge-store-content.html",
+      "page": "edge-store.html",
+      "eyebrow": "PUBLISHING",
+      "summary": "Package Underlight, prepare store assets, and submit through Partner Center."
     }
   ]
 }

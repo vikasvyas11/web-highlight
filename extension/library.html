@@ -18,10 +18,23 @@
   <div class="heading"><h1>Annotation library<span>.</span></h1><p id="summary" aria-live="polite">Loading annotations…</p></div>
   <section class="controls" aria-label="Library filters">
     <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search annotations" placeholder="Search passages, notes, or pages"></div>
+    <select id="project" aria-label="Filter by project"><option value="">All projects</option></select>
     <select id="color" aria-label="Filter by color"><option value="">All colors</option></select>
-    <button id="export" class="primary" disabled>Export JSON</button>
+    <button id="manage-projects" type="button">Projects</button>
   </section>
-  <nav id="kinds" aria-label="Annotation type"></nav>
+  <div class="toolbar">
+    <nav id="kinds" aria-label="Annotation type"></nav>
+    <div id="group-by" class="group-toggle" role="group" aria-label="Organize by">
+      <button type="button" data-group="page" aria-pressed="true">By webpage</button>
+      <button type="button" data-group="project" aria-pressed="false">By project</button>
+    </div>
+    <div class="export-actions">
+      <button id="copy-md" type="button" disabled>Copy Markdown</button>
+      <button id="export-md" type="button" disabled>Export Markdown</button>
+      <button id="export" type="button" class="primary" disabled>Export JSON</button>
+    </div>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
   <section id="results" aria-label="Saved annotations"></section>
   <p id="error" role="alert"></p>
 </main>
@@ -29,4 +42,17 @@
 <h2>Edit note</h2><label for="body">Note text</label><textarea id="body" required rows="5"></textarea>
 <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div><p id="edit-error" role="alert"></p>
 </form></dialog>
+<dialog id="projects-dialog">
+  <h2>Projects</h2>
+  <form id="project-form">
+    <label for="new-project-name">New project</label>
+    <div class="project-create">
+      <input id="new-project-name" type="text" placeholder="e.g. Literature review" required>
+      <button class="primary">Add project</button>
+    </div>
+    <p id="project-error" role="alert"></p>
+  </form>
+  <ul id="project-list" class="project-list"></ul>
+  <div class="actions"><button type="button" id="projects-close">Done</button></div>
+</dialog>
 </body></html>

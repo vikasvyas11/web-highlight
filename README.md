@@ -42,14 +42,15 @@ Use a desktop browser based on Chromium 134 or newer. The extension runs directl
 
 1. Select ordinary text on an HTTP or HTTPS webpage. A small toolbar appears next to the selection.
 2. Choose **yellow**, **orange**, **pink**, **red**, **green**, **blue**, or **black**. The outlined swatch shows the current choice.
-3. Choose **Highlight** for a filled mark or **Underline** for a line under the passage. Choose **Note** to write a comment, then click **Save**.
-4. Click a saved passage to change its color, review or edit its note, or delete the annotation. Notes have a dotted underline to distinguish them from plain highlights. Press **Escape** to dismiss the toolbar or editor.
+3. Choose a **Project** from the dropdown (defaults to **Default**) or click **+** to create a new project inline.
+4. Choose **Highlight** for a filled mark or **Underline** for a line under the passage. Choose **Note** to write a comment, then click **Save**.
+5. Hover your pointer over any noted passage to read its comment in a translucent frosted preview card, or click **Edit** on the preview. Click any saved passage directly to change its color, project, or note, or to delete the annotation. Press **Escape** to dismiss the toolbar, preview, or editor.
 
 You can also right-click selected text and choose an action in the **Underlight** submenu. These actions use the current page tab's selected color, initially yellow. For keyboard selection, enable your browser's caret browsing and extend a selection with Shift and the arrow keys. On releasing Shift, use Tab or Shift+Tab to move through the toolbar controls and Enter to activate one.
 
 ## Use the library
 
-Click Underlight's toolbar icon or open the extension's options. The library groups annotations by page and places the most recently annotated pages first. Search the quoted text, note, title, or URL. Combine the type tabs with the color filter to narrow the list. Click a page title to reopen the source in a new tab. **Edit note** also works here if the source is offline or the passage has been removed.
+Click Underlight's toolbar icon or open the extension's options. Switch between **By webpage** (grouped under each page title and URL) and **By project** (grouped under each project with page subsections underneath). Search the quoted text, note, title, URL, or project name. Combine the type tabs with the **All projects** and **All colors** filters to narrow the list, reassign an annotation's project right on its card, or click **Projects** to add or remove custom projects (removing a custom project moves its annotations to **Default**). Click a page title to reopen the source in a new tab. **Edit note** also works here if the source is offline or the passage has been removed.
 
 ## What gets saved
 
@@ -61,13 +62,13 @@ On return, Underlight finds the original wording and uses the surrounding text t
 
 Underlight stores annotations only. Opening the source still requires access to the webpage. The library itself works offline. Query parameters and hash routes beginning with `#/` or `#!/` identify different pages. Ordinary section links on a page share its marks.
 
-## Export material for a research agent
+## Export to Notion, Markdown, or a research agent
 
-1. Open the library. Use search, type, and color to choose the material to share. To include everything, clear search and select **All annotations** and **All colors**.
-2. Click **Export JSON**. Your browser downloads `underlight-research-YYYY-MM-DD.json` using its normal download location or save prompt. The export works offline.
-3. Attach the file to an AI research chat or put it in the workspace your local agent can read. The file contains the displayed annotations and links to the original papers and pages. Full papers can be supplied separately when your agent needs them.
+1. Open the library. Use search, project, type, and color to choose the material to share, and switch between **By webpage** and **By project** for your preferred grouping.
+2. Click **Copy Markdown** to copy clean Markdown to your clipboard and paste directly into Notion or another Markdown editor, or click **Export Markdown** to download `underlight-notes-YYYY-MM-DD.md`.
+3. Click **Export JSON** to download `underlight-research-YYYY-MM-DD.json` for AI research agents. Both exports work offline.
 
-Each export identifies its format (`underlight-research`), schema version (`1`), and UTC export time. Each entry in `pages` has a title, source URL, and annotations. Each annotation has a stable ID, type, color, verbatim quote, optional user note, and UTC creation time. The `note` field is `null` for plain highlights and underlines.
+Each JSON export identifies its format (`underlight-research`), schema version (`1`), and UTC export time. Each entry in `pages` has a title, source URL, and annotations. Each annotation has a stable ID, type, color, project, verbatim quote, optional user note, and UTC creation time. The `note` field is `null` for plain highlights and underlines.
 
 Example prompt to accompany the file:
 
@@ -114,7 +115,7 @@ npm test -- "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe"
 | `tests/extension.mjs` | End-to-end browser checks |
 | `docs/`, `scripts/` | HTML guide sources, generated site and documentation tooling |
 
-Open **Documentation.html** from the repository for the offline HTML handbook. Edit the sources under `docs/` or this README, then run `npm run docs:test` and include the rebuilt site in your commit.
+Open **Documentation.html** from the repository for the offline HTML handbook, including the **Publish to Microsoft Edge Add-ons** guide. Edit the sources under `docs/` or this README, then run `npm run docs:test` and include the rebuilt site in your commit.
 
 ## Contribute
 

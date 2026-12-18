@@ -1,6 +1,6 @@
 // Index the page's text nodes without wrapping them or changing the site's DOM.
 const UnderlightAnchors = (() => {
-  const excluded = "script,style,noscript,template,textarea,input,select,button,[hidden],[inert],[aria-hidden='true'],[contenteditable]:not([contenteditable='false']),underlight-panel";
+  const excluded = "script,style,noscript,template,textarea,input,select,button,[hidden],[inert],[aria-hidden='true'],[contenteditable]:not([contenteditable='false']),underlight-panel,underlight-preview";
 
   function index() {
     const nodes = [];
